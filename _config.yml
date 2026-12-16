@@ -13,14 +13,24 @@
 # you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
-title: MM
-email:
+title: Joy Nailantei
+email: nailasiole@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
-  Write an awesome description for your new site here. You can edit this
-  line in _config.yml. It will appear in your document head meta (for
-  Google search results) and in your feed.xml site description.
-twitter_username: username
-github_username: username
+ I have always loved solving mysteries, whether it is a game, a puzzle, or a real-world problem. I enjoy figuring out how things work, spotting what does not add up, and understanding what is happening beneath the surface. That curiosity is what led me to cybersecurity.
+
+Applied Computer Technology graduate with a concentration in Forensic Information Systems and Cybercrime, and a Cyber Shujaa Ethical Hacking certificate .During my cybersecurity internship at Generous Circle I served as 
+Intern Lead, reviewed authentication flows and access controls, wrote formal security documentation on risks and mitigation, and ran social media, covering content planning, event coverage and analytics.
+
+I am now building Tier 1 SOC skills through TryHackMe's SOC Level 1 path, including alert triage, phishing analysis and SIEM fundamentals. I publish write-ups on Medium that show how I investigate alerts, including what I got wrong the first time. I am also taking part in Cyber Bridge, a cybersecurity programme with Ariel Technology and 
+EstDev.
+
+I also build software in JavaScript and Flutter. On Saturdays I volunteer as a Grade 7 Computer Studies teacher at Living Faith School, teaching students with little prior exposure to technology, from computer basics and typing to a first look at AI tools. It has taught me to explain technical ideas in plain and simple language.
+
+Technical focus Alert triage, SIEM fundamentals, digital forensics, 
+access control, Kali Linux, JavaScript, Flutter
+Open to Tier 1 SOC Analyst and junior DFIR roles
+twitter_username: 
+github_username: Nailanteii
 minimal_mistakes_skin: default
 search: true
 
@@ -58,7 +68,7 @@ plugins:
   - jekyll-include-cache
 
 author:
-  name   : "First Lastname"
+  name   : Joy Nailantei
   avatar : "/assets/images/bio-photo.jpg"
   bio    : "My awesome biography constrained to a sentence or two goes here."
   links:
