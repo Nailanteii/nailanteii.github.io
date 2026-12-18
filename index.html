@@ -3,399 +3,282 @@
 <head>
 <meta charset="UTF-8">
 <title>Joy Nailantei — SOC Analyst in training</title>
-<meta name="claude:search" content="Portfolio site for Joy Nailantei, an Applied Computer Technology graduate building toward a Tier 1 SOC Analyst and junior DFIR role. First-person introduction, technical skills, two case study projects (a JavaScript finance web app and a SOC alert triage lab), Medium write-ups, certifications including a Cisco Ethical Hacker badge, downloadable CV, and contact links to LinkedIn, GitHub, Medium and TryHackMe. Warm, colorful design with an editorial serif display face and coral and plum accents.">
+<meta name="claude:search" content="Portfolio site for Joy Nailantei, an Applied Computer Technology graduate building toward a Tier 1 SOC Analyst and junior DFIR role. Editorial two-column layout with a fixed left sidebar (photo, bio, contact links) and a plain right-hand content column covering skills, two case study projects, Medium write-ups, certifications including a Cisco Ethical Hacker badge, and a downloadable CV. No boxed cards, content separated by typography and rules only.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --cream: #fff6f2;
-    --card: #ffffff;
-    --plum: #4a2545;
-    --plum-soft: #7a5876;
-    --coral: #ff4f7e;
-    --coral-deep: #e23a68;
-    --amber: #ffb648;
-    --mint: #3fb68a;
-    --line: #ffe0d6;
+    --bg: #fbf9f6;
+    --ink: #2b2420;
+    --ink-soft: #6b5f56;
+    --rule: #ddd3c7;
+    --coral: #c44859;
+    --mint: #3f7d5e;
     color-scheme: light;
   }
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth; scroll-padding-top:env(safe-area-inset-top,0px);}
+  html{scroll-behavior:smooth;}
   body{
-    margin:0; background:var(--cream); color:var(--plum);
+    margin:0; background:var(--bg); color:var(--ink);
     font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-    line-height:1.65;
-    padding-top:env(safe-area-inset-top,0px);
-    padding-bottom:env(safe-area-inset-bottom,0px);
-    font-feature-settings:"tnum" 1;
-    font-variant-numeric:tabular-nums;
+    line-height:1.7; font-size:15.5px;
   }
-  ::selection{ background:var(--coral); color:#fff; }
-  a{ color:var(--coral-deep); text-decoration:none; }
-  a:hover{ text-decoration:underline; }
-  a:focus-visible, button:focus-visible{ outline:2px solid var(--coral); outline-offset:3px; }
-  .display{ font-family:'Fraunces',serif; font-weight:700; }
-  .wrap{ max-width:720px; margin:0 auto; padding:0 24px; }
+  a{ color:var(--coral); text-decoration-thickness:1px; text-underline-offset:2px; }
+  a:hover{ color:#9c3645; }
+  .serif{ font-family:'Fraunces',serif; }
 
-  header.top{
-    padding:18px 0;
-    position:sticky; top:0; background:rgba(255,246,242,0.92); backdrop-filter:blur(8px);
-    z-index:10; border-bottom:2px solid var(--line);
-  }
-  .topbar{ display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
-  .brand{ font-family:'Fraunces',serif; font-weight:700; font-size:21px; color:var(--plum); }
-  .brand .dot{ color:var(--coral); }
-  nav.links{ display:flex; gap:20px; font-size:13.5px; font-weight:500; flex-wrap:wrap; }
-  nav.links a{ color:var(--plum-soft); }
-  nav.links a:hover{ color:var(--coral-deep); text-decoration:none; }
+  .layout{ display:grid; grid-template-columns:260px 1fr; max-width:980px; margin:0 auto; min-height:100vh; }
 
-  section{ padding:60px 0; }
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:7px;
-    font-size:12.5px; font-weight:600; color:var(--coral-deep);
-    background:#fff0f3; border-radius:20px; padding:5px 14px; margin:0 0 16px;
-    letter-spacing:-0.01em;
-  }
-  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--coral); }
-  h2{ font-family:'Fraunces',serif; font-weight:700; font-size:32px; margin:0 0 24px; color:var(--plum); position:relative; display:inline-block; letter-spacing:-0.02em; }
-  h2 .swash{ position:absolute; left:0; bottom:-6px; width:52px; height:7px; background:var(--amber); border-radius:6px; opacity:.85; }
+  /* SIDEBAR */
+  aside{ padding:56px 32px 56px 0; position:sticky; top:0; align-self:start; height:100vh; overflow-y:auto; }
+  .photo{ width:120px; height:120px; margin-bottom:22px; border-radius:50%; overflow:hidden; background:#efe7dc; display:flex; align-items:center; justify-content:center; }
+  .photo span{ font-size:11px; color:var(--ink-soft); text-align:center; padding:0 10px; }
+  .photo img{ width:100%; height:100%; object-fit:cover; }
+  aside h1{ font-family:'Fraunces',serif; font-weight:700; font-size:24px; margin:0 0 4px; line-height:1.2; }
+  .side-role{ color:var(--coral); font-weight:600; font-size:13.5px; margin:0 0 18px; }
+  .side-bio{ font-size:13.5px; color:var(--ink-soft); margin:0 0 24px; }
+  .side-nav{ display:flex; flex-direction:column; gap:9px; margin-bottom:28px; font-size:13.5px; }
+  .side-nav a{ color:var(--ink); font-weight:600; }
+  .side-nav a:hover{ color:var(--coral); }
+  .side-links{ display:flex; flex-direction:column; gap:7px; font-size:13px; padding-top:20px; border-top:1px solid var(--rule); }
+  .side-links a{ color:var(--ink-soft); }
+  .side-links a:hover{ color:var(--coral); }
 
-  /* HERO */
-  #hero{ padding:64px 0 50px; position:relative; overflow:hidden; }
-  #hero::before{
-    content:""; position:absolute; top:-120px; right:-120px; width:340px; height:340px;
-    background:radial-gradient(circle, rgba(255,79,126,0.16), transparent 70%); border-radius:50%;
-  }
-  #hero::after{
-    content:""; position:absolute; bottom:-100px; left:-100px; width:260px; height:260px;
-    background:radial-gradient(circle, rgba(255,182,72,0.18), transparent 70%); border-radius:50%;
-  }
-  .hero-inner{ position:relative; }
-  h1{ font-family:'Fraunces',serif; font-weight:800; font-size:clamp(26px,4.5vw,36px); margin:0 0 10px; line-height:1.15; color:var(--plum); letter-spacing:-0.02em; }
-  h1 .flair{ color:var(--coral); }
-  .role{ font-size:18px; font-weight:600; color:var(--coral-deep); margin:0 0 18px; letter-spacing:-0.01em; }
-  .role .sep{ color:var(--amber); margin:0 8px; }
-  .tagline{ color:var(--plum-soft); max-width:60ch; margin:0 0 28px; font-size:16px; }
-  .cta-row{ display:flex; gap:12px; flex-wrap:wrap; }
-  .btn{
-    font-weight:600; font-size:14px; padding:12px 22px; border-radius:30px;
-    border:2px solid var(--coral); color:var(--coral-deep);
-    transition:background .15s, color .15s, transform .15s;
-    display:inline-block;
-  }
-  .btn:hover{ background:var(--coral); color:#fff; text-decoration:none; transform:translateY(-2px); }
-  .btn.primary{ background:var(--coral); color:#fff; }
-  .btn.primary:hover{ background:var(--coral-deep); border-color:var(--coral-deep); }
+  /* MAIN CONTENT */
+  main{ padding:56px 0 80px 44px; border-left:1px solid var(--rule); }
+  .entry{ padding-bottom:52px; margin-bottom:52px; border-bottom:1px solid var(--rule); }
+  .entry:last-child{ border-bottom:none; margin-bottom:0; }
+  .kicker{ font-size:11.5px; font-weight:700; color:var(--mint); text-transform:uppercase; letter-spacing:0.07em; margin:0 0 8px; }
+  h2{ font-family:'Fraunces',serif; font-weight:700; font-size:26px; margin:0 0 20px; color:var(--ink); }
 
   /* ABOUT */
-  #about{ background:var(--card); border-radius:28px; margin:0 16px; padding:52px 32px; }
-  #about .wrap{ padding:0; max-width:none; }
-  #about p{ max-width:68ch; font-size:16.5px; color:#3d2b3a; }
-  #about p + p{ margin-top:16px; }
-  #about .mark{ color:var(--coral-deep); font-weight:600; }
-  #about .sign{ font-family:'Fraunces',serif; font-weight:600; font-style:italic; font-size:21px; color:var(--plum); margin-top:22px; }
+  .entry p{ max-width:62ch; margin:0 0 14px; }
+  .entry p:last-child{ margin-bottom:0; }
+  .mark{ color:var(--coral); font-weight:600; }
 
-  /* SKILLS */
-  .skillgrid{ display:grid; gap:28px; }
-  .skillgroup .k{ font-size:13px; font-weight:700; color:var(--mint); display:block; margin-bottom:12px; letter-spacing:0.02em; text-transform:uppercase; }
-  .used-list{ display:grid; gap:12px; margin-bottom:14px; }
-  .used-item{ display:flex; gap:10px; align-items:flex-start; }
-  .used-item .skill-name{ font-weight:700; font-size:13.5px; color:var(--plum); background:#fff; border:1.5px solid var(--line); padding:5px 12px; border-radius:16px; white-space:nowrap; flex-shrink:0; }
-  .used-item .skill-use{ font-size:13.5px; color:#3d2b3a; padding-top:5px; max-width:52ch; }
-  .chips{ display:flex; flex-wrap:wrap; gap:9px; }
-  .chip{ font-size:13px; font-weight:500; padding:7px 14px; border-radius:20px; background:#fff; border:1.5px solid var(--line); color:var(--plum); }
-  .chip.learning{ background:#fff8ea; border-color:#ffe4ad; color:#9c7417; }
-  .also-label{ font-size:11.5px; font-weight:600; color:var(--plum-soft); margin:4px 0 8px; text-transform:uppercase; letter-spacing:0.02em; }
+  /* SKILLS — plain text groups, no chips */
+  .skill-block{ margin-bottom:26px; }
+  .skill-block:last-child{ margin-bottom:0; }
+  .skill-block h3{ font-family:'Fraunces',serif; font-weight:700; font-size:16px; margin:0 0 10px; color:var(--ink); }
+  .used{ margin:0 0 14px; padding-left:0; list-style:none; }
+  .used li{ margin-bottom:9px; font-size:14.5px; }
+  .used li b{ color:var(--ink); }
+  .used li span{ color:var(--ink-soft); }
+  .also{ font-size:13.5px; color:var(--ink-soft); }
+  .also b{ color:var(--ink); font-weight:600; }
 
-  /* PROJECTS */
-  .card{
-    background:var(--card); border-radius:22px; padding:28px 26px;
-    margin-bottom:22px; box-shadow:0 12px 30px -18px rgba(74,37,69,0.25);
-    border-top:5px solid var(--coral);
-  }
-  .card:nth-of-type(2){ border-top-color:var(--mint); }
-  .card:last-child{ margin-bottom:0; }
-  .card-head{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
-  .card h3{ font-family:'Fraunces',serif; font-weight:700; font-size:21px; margin:0; color:var(--plum); letter-spacing:-0.01em; }
-  .card .tools{ font-size:12px; color:var(--plum-soft); font-weight:500; }
-  .card dl{ margin:16px 0 0; display:grid; grid-template-columns:92px 1fr; gap:10px 16px; }
-  .card dt{ font-size:12px; font-weight:700; color:var(--coral-deep); padding-top:1px; }
-  .card dd{ margin:0; font-size:14.5px; color:#3d2b3a; max-width:60ch; }
-  .card .links{ margin-top:16px; font-size:13.5px; font-weight:500; }
+  /* PROJECTS — plain entries with a rule, no border-box */
+  .project{ margin-bottom:38px; }
+  .project:last-child{ margin-bottom:0; }
+  .project-head{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:4px; border-bottom:2px solid var(--ink); padding-bottom:8px; }
+  .project h3{ font-family:'Fraunces',serif; font-weight:700; font-size:19px; margin:0; }
+  .project .tools{ font-size:12px; color:var(--ink-soft); }
+  .project dl{ margin:14px 0 0; }
+  .project dt{ font-size:11.5px; font-weight:700; color:var(--coral); text-transform:uppercase; letter-spacing:0.04em; margin-top:12px; }
+  .project dt:first-child{ margin-top:0; }
+  .project dd{ margin:4px 0 0; font-size:14.5px; max-width:62ch; }
+  .project .links{ margin-top:14px; font-size:13.5px; }
+  .pill{ font-size:10.5px; font-weight:700; color:var(--mint); text-transform:uppercase; letter-spacing:0.03em; }
 
-  /* WRITEUPS */
-  .wu-list{ list-style:none; padding:0; margin:0; display:grid; gap:14px; }
-  .wu-card{ background:var(--card); border-radius:18px; padding:18px 20px; display:flex; justify-content:space-between; gap:16px; align-items:center; flex-wrap:wrap; box-shadow:0 8px 20px -14px rgba(74,37,69,0.2); }
-  .wu-title{ font-weight:600; font-size:15.5px; color:var(--plum); }
-  .wu-desc{ color:var(--plum-soft); font-size:13.5px; display:block; margin-top:4px; max-width:55ch; }
-  .wu-link{ font-size:13px; font-weight:600; white-space:nowrap; background:#fff0f3; color:var(--coral-deep); padding:7px 14px; border-radius:16px; }
-  .wu-link:hover{ background:var(--coral); color:#fff; text-decoration:none; }
+  /* WRITEUPS — simple list, underline on title */
+  .wu{ margin-bottom:22px; }
+  .wu:last-child{ margin-bottom:0; }
+  .wu-title{ font-family:'Fraunces',serif; font-weight:700; font-size:16.5px; display:block; margin-bottom:5px; }
+  .wu-title a{ color:var(--ink); border-bottom:1px solid var(--rule); }
+  .wu-title a:hover{ color:var(--coral); border-bottom-color:var(--coral); text-decoration:none; }
+  .wu-desc{ color:var(--ink-soft); font-size:14px; max-width:62ch; }
 
   /* CERTS */
-  .cert{ display:flex; justify-content:space-between; gap:16px; padding:16px 20px; border-radius:16px; background:var(--card); margin-bottom:12px; flex-wrap:wrap; box-shadow:0 6px 16px -12px rgba(74,37,69,0.18); }
-  .cert .name{ font-weight:600; font-size:15px; color:var(--plum); }
-  .cert .meta{ color:var(--plum-soft); font-size:12.5px; margin-top:3px; }
-  .tag{ font-size:11px; font-weight:700; padding:4px 11px; border-radius:14px; white-space:nowrap; height:fit-content; }
-  .tag.verified{ color:#fff; background:var(--mint); }
-  .tag.progress{ color:#8a5c00; background:#ffe4ad; }
+  .cert{ margin-bottom:20px; }
+  .cert:last-child{ margin-bottom:0; }
+  .cert-name{ font-family:'Fraunces',serif; font-weight:700; font-size:16px; }
+  .cert-meta{ color:var(--ink-soft); font-size:13.5px; margin-top:3px; }
+  .status{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; }
+  .status.verified{ color:var(--mint); }
+  .status.progress{ color:var(--coral); }
 
   /* CV */
-  #cv p{ color:var(--plum-soft); max-width:60ch; font-size:15.5px; }
-  #cv .cta-row{ margin-top:18px; }
+  .cv-btn{ display:inline-block; margin-top:14px; font-weight:700; font-size:14.5px; color:var(--ink); border-bottom:2px solid var(--coral); padding-bottom:2px; }
+  .cv-btn:hover{ color:var(--coral); text-decoration:none; }
 
-  /* CONTACT */
-  .contact-grid{ display:grid; gap:12px; font-size:15px; }
-  .contact-grid div{ display:flex; gap:10px; align-items:baseline; }
-  .contact-grid .k{ font-weight:600; color:var(--coral-deep); width:98px; flex-shrink:0; font-size:13px; }
-
-  footer{ padding:34px 0 50px; color:var(--plum-soft); font-size:13px; text-align:center; }
-  footer .heart{ color:var(--coral); }
-
-  @media (max-width:560px){
-    .card dl{ grid-template-columns:1fr; }
-    .card dt{ padding-top:10px; }
-    #about{ margin:0; border-radius:0; padding:40px 24px; }
+  @media (max-width:760px){
+    .layout{ grid-template-columns:1fr; }
+    aside{ position:relative; height:auto; padding:32px 24px 24px; border-bottom:1px solid var(--rule); }
+    main{ padding:40px 24px 60px; border-left:none; }
   }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap topbar">
-    <span class="brand">Nailantei<span class="dot">.</span></span>
-    <nav class="links">
+<div class="layout">
+
+  <aside>
+    <div class="photo">
+      <img src="./assets/images/joy.jpg" alt="Joy Nailantei">
+    </div>
+    <h1>Joy Nailantei</h1>
+    <p class="side-role">Aspiring SOC Analyst</p>
+    <p class="side-bio">Applied Computer Technology graduate building hands-on SOC and DFIR skills, one triaged alert and one write-up at a time. Based in Nairobi, Kenya.</p>
+    <nav class="side-nav">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#writeups">Writeups</a>
-      <a href="#certs">Certs</a>
-      <a href="#contact">Contact</a>
+      <a href="#certs">Certifications</a>
+      <a href="#cv">CV</a>
     </nav>
-  </div>
-</header>
-
-<section id="hero">
-  <div class="wrap hero-inner">
-    <span class="eyebrow"><span class="dot"></span>Open to SOC &amp; DFIR roles</span>
-    <h1>Hi, I'm Joy Nailantei<span class="flair">.</span></h1>
-    <p class="role">Aspiring SOC Analyst <span class="sep">✦</span> Digital Forensics</p>
-    <p class="tagline">I graduated in Applied Computer Technology, and now I spend my days triaging alerts, breaking down what I learn into write-ups, and slowly building the lab and the habits of someone who works in a SOC.</p>
-    <div class="cta-row">
-      <a class="btn primary" href="#cv">Download CV</a>
-      <a class="btn" href="https://github.com/Nailanteii" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/joyns" target="_blank" rel="noopener">LinkedIn</a>
+    <div class="side-links">
+      <a href="mailto:nailasiole@gmail.com">nailasiole@gmail.com</a>
+      <a href="https://www.linkedin.com/in/joyns" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Nailanteii" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://medium.com/@nailantei" target="_blank" rel="noopener">Medium</a>
+      <a href="https://tryhackme.com/p/Nailantei" target="_blank" rel="noopener">TryHackMe (SOC Level 1)</a>
+      <a href="https://tryhackme.com/p/Nailanteii" target="_blank" rel="noopener">TryHackMe (CyberBridge)</a>
     </div>
-  </div>
-</section>
+  </aside>
 
-<section id="about">
-  <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>About me</span>
-    <h2>A bit about me<span class="swash"></span></h2>
-    <p>I've always been the person who wants to know what's actually going on underneath. As a kid that meant puzzles and mysteries. These days it means sitting with a SOC alert that looks scary at first glance, and not stopping until I actually understand whether it's real.</p>
-    <p>I studied Applied Computer Technology and specialised in Forensic Information Systems and Cybercrime, which is a long way of saying I like evidence, I like being precise about what I actually know versus what I'm guessing, and I like writing it down clearly enough that someone else could follow my thinking. That last part is probably why I teach, too: every Saturday I spend a few hours with a class of Grade 7 students who've barely touched a computer before, and watching a concept land for them is its own kind of satisfying.</p>
-    <p>Right now I'm deep in <span class="mark">TryHackMe's SOC Level 1 path</span> and the <span class="mark">CyberBridge programme</span>, and I write up almost everything I do, including the parts I got wrong the first time. I'd rather show you my actual thinking than a polished version of it.</p>
-    <p class="sign">— Joy</p>
-  </div>
-</section>
+  <main>
 
-<section id="skills">
-  <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>What I bring</span>
-    <h2>Technical skills<span class="swash"></span></h2>
-    <div class="skillgrid">
-      <div class="skillgroup">
-        <span class="k">Security</span>
-        <div class="used-list">
-          <div class="used-item"><span class="skill-name">Alert triage</span><span class="skill-use">Worked a live SOC dashboard, prioritising by severity and age and checking context before trusting a severity label.</span></div>
-          <div class="used-item"><span class="skill-name">Phishing analysis</span><span class="skill-use">Investigated a disguised phishing attempt during triage and reported it clearly enough for an L2 analyst to act on.</span></div>
-          <div class="used-item"><span class="skill-name">Access control &amp; RBAC</span><span class="skill-use">Designed and built role based access control for three distinct user roles in the school finance system.</span></div>
-          <div class="used-item"><span class="skill-name">Risk documentation</span><span class="skill-use">Wrote structured incident reports using the Five Ws so findings were usable by someone else, not just by me.</span></div>
+    <div class="entry" id="about">
+      <p class="kicker">About</p>
+      <h2>A bit about me</h2>
+      <p>I've always been the person who wants to know what's actually going on underneath. As a kid that meant puzzles and mysteries. These days it means sitting with a SOC alert that looks scary at first glance, and not stopping until I actually understand whether it's real.</p>
+      <p>I studied Applied Computer Technology and specialised in Forensic Information Systems and Cybercrime, which is a long way of saying I like evidence, I like being precise about what I actually know versus what I'm guessing, and I like writing it down clearly enough that someone else could follow my thinking. That last part is probably why I teach, too: every Saturday I spend a few hours with a class of Grade 7 students who've barely touched a computer before, and watching a concept land for them is its own kind of satisfying.</p>
+      <p>Right now I'm deep in <span class="mark">TryHackMe's SOC Level 1 path</span> and the <span class="mark">CyberBridge programme</span>, and I write up almost everything I do, including the parts I got wrong the first time. I'd rather show you my actual thinking than a polished version of it.</p>
+    </div>
+
+    <div class="entry" id="skills">
+      <p class="kicker">Skills</p>
+      <h2>Technical skills</h2>
+
+      <div class="skill-block">
+        <h3>Security</h3>
+        <ul class="used">
+          <li><b>Alert triage</b> — <span>worked a live SOC dashboard, prioritising by severity and age and checking context before trusting a severity label.</span></li>
+          <li><b>Phishing analysis</b> — <span>investigated a disguised phishing attempt during triage and reported it clearly enough for an L2 analyst to act on.</span></li>
+          <li><b>Access control &amp; RBAC</b> — <span>designed and built role based access control for three distinct user roles in the school finance system.</span></li>
+          <li><b>Risk documentation</b> — <span>wrote structured incident reports using the Five Ws so findings were usable by someone else, not just by me.</span></li>
+        </ul>
+        <p class="also"><b>Also exposed to:</b> SIEM fundamentals, vulnerability assessment and scanning, penetration testing fundamentals, social engineering awareness, MITRE ATT&amp;CK.</p>
+      </div>
+
+      <div class="skill-block">
+        <h3>Platforms &amp; tools</h3>
+        <ul class="used">
+          <li><b>Kali Linux</b> — <span>used for scanning and enumeration exercises while working through hands-on labs.</span></li>
+        </ul>
+        <p class="also"><b>Also exposed to:</b> Nmap, VirtualBox, Wireshark, Splunk (learning), TryHackMe.</p>
+      </div>
+
+      <div class="skill-block">
+        <h3>Development</h3>
+        <ul class="used">
+          <li><b>JavaScript</b> — <span>built the school finance system's web application end to end, including auth and access control logic.</span></li>
+          <li><b>Firebase</b> — <span>used Firebase Authentication and database rules to enforce who could see and change what in the system.</span></li>
+        </ul>
+        <p class="also"><b>Also exposed to:</b> React.js, Node.js, Flutter (learning), Git.</p>
+      </div>
+
+      <div class="skill-block">
+        <h3>Systems</h3>
+        <p class="also">Windows administration, user account management, network troubleshooting.</p>
+      </div>
+    </div>
+
+    <div class="entry" id="projects">
+      <p class="kicker">Projects &amp; labs</p>
+      <h2>Hands-on work</h2>
+
+      <div class="project">
+        <div class="project-head">
+          <h3>SOC alert triage &amp; reporting</h3>
+          <span class="tools">TryHackMe SOC dashboard</span>
         </div>
-        <p class="also-label">Also exposed to</p>
-        <div class="chips">
-          <span class="chip">SIEM fundamentals</span><span class="chip">Vulnerability assessment</span><span class="chip">Vulnerability scanning</span><span class="chip">Penetration testing (fundamentals)</span><span class="chip">Social engineering awareness</span><span class="chip">MITRE ATT&amp;CK</span>
+        <dl>
+          <dt>Problem</dt>
+          <dd>Given a live SOC dashboard with alerts at different severities, decide which were real threats and which were noise, then report findings so an L2 analyst could act on them.</dd>
+          <dt>Approach</dt>
+          <dd>Prioritised by severity and age, then checked context, source, destination, and process chain rather than trusting the severity label alone, before writing a comment structured around the Five Ws.</dd>
+          <dt>Tools</dt>
+          <dd>TryHackMe SOC simulator, SIEM-style alert dashboard</dd>
+          <dt>Outcome</dt>
+          <dd>Correctly closed a critical-severity "data exfiltration" alert as a false positive after tracing it to ordinary Zoom traffic, caught a disguised executable masquerading as a video file, and made my first real escalation to L2 on a phishing alert.</dd>
+        </dl>
+        <div class="links">
+          <a href="https://github.com/Nailanteii/write-ups" target="_blank" rel="noopener">github.com/Nailanteii/write-ups</a>
         </div>
       </div>
-      <div class="skillgroup">
-        <span class="k">Platforms &amp; tools</span>
-        <div class="used-list">
-          <div class="used-item"><span class="skill-name">Kali Linux</span><span class="skill-use">Used for scanning and enumeration exercises while working through hands-on labs.</span></div>
+
+      <div class="project">
+        <div class="project-head">
+          <h3>School finance management system</h3>
+          <span class="tools">JavaScript, Firebase &middot; <span class="pill">Mobile in progress</span></span>
         </div>
-        <p class="also-label">Also exposed to</p>
-        <div class="chips">
-          <span class="chip">Nmap</span><span class="chip">VirtualBox</span><span class="chip">Wireshark</span><span class="chip learning">Splunk</span><span class="chip">TryHackMe</span>
-        </div>
-      </div>
-      <div class="skillgroup">
-        <span class="k">Development</span>
-        <div class="used-list">
-          <div class="used-item"><span class="skill-name">JavaScript</span><span class="skill-use">Built the school finance system's web application end to end, including auth and access control logic.</span></div>
-          <div class="used-item"><span class="skill-name">Firebase</span><span class="skill-use">Used Firebase Authentication and database rules to enforce who could see and change what in the system.</span></div>
-        </div>
-        <p class="also-label">Also exposed to</p>
-        <div class="chips">
-          <span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip learning">Flutter</span><span class="chip">Git</span>
-        </div>
-      </div>
-      <div class="skillgroup">
-        <span class="k">Systems</span>
-        <div class="chips">
-          <span class="chip">Windows administration</span><span class="chip">User account management</span><span class="chip">Network troubleshooting</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>Hands-on work</span>
-    <h2>Projects &amp; labs<span class="swash"></span></h2>
-
-    <div class="card">
-      <div class="card-head">
-        <h3>SOC alert triage &amp; reporting</h3>
-        <span class="tools">TryHackMe SOC dashboard</span>
-      </div>
-      <dl>
-        <dt>Problem</dt>
-        <dd>Given a live SOC dashboard with alerts at different severities, decide which were real threats and which were noise, then report findings so an L2 analyst could act on them.</dd>
-        <dt>Approach</dt>
-        <dd>Prioritised by severity and age, then checked context, source, destination, and process chain rather than trusting the severity label alone, before writing a comment structured around the Five Ws.</dd>
-        <dt>Tools</dt>
-        <dd>TryHackMe SOC simulator, SIEM-style alert dashboard</dd>
-        <dt>Outcome</dt>
-        <dd>Correctly closed a critical-severity "data exfiltration" alert as a false positive after tracing it to ordinary Zoom traffic, caught a disguised executable masquerading as a video file, and made my first real escalation to L2 on a phishing alert.</dd>
-      </dl>
-      <div class="links">
-        <a href="https://github.com/Nailanteii/write-ups" target="_blank" rel="noopener">github.com/Nailanteii/write-ups</a>
+        <dl>
+          <dt>Problem</dt>
+          <dd>The school was handling fee payments manually. That meant frequent recording errors, tedious reconciliation work for staff, occasional dishonest handling of payments, and recurring disputes with parents over what had and hadn't been paid.</dd>
+          <dt>Approach</dt>
+          <dd>Built a web application in JavaScript with Firebase Authentication so only verified staff could access the system, and role based access control so an accountant, a manager, and a director each see only what their role needs and can't quietly act outside it. Added input validation and activity logging so every entry is checked on the way in and every action is traceable afterward. A Flutter mobile version is in progress alongside it.</dd>
+          <dt>Tools</dt>
+          <dd>JavaScript, Flutter (mobile, in progress), Firebase Auth, Firebase database rules, Git</dd>
+          <dt>Outcome</dt>
+          <dd>A working web application that replaces manual fee recording with authenticated, role restricted, and logged payment handling, closing the gap where errors and disputes used to happen. Core functionality is complete and being refined ahead of wider deployment, with the mobile version still underway.</dd>
+        </dl>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-head">
-        <h3>School finance management system</h3>
-        <span class="tools">JavaScript, Firebase <span class="tag progress" style="margin-left:6px;">Mobile in progress</span></span>
+    <div class="entry" id="writeups">
+      <p class="kicker">From Medium</p>
+      <h2>Technical write-ups</h2>
+
+      <div class="wu">
+        <span class="wu-title"><a href="https://medium.com/@nailantei" target="_blank" rel="noopener">SOC L1 Alert Triage and Reporting</a></span>
+        <span class="wu-desc">Triaging a live dashboard of alerts, writing an investigation report, and my first escalation to L2, including a process chain I misread the first time.</span>
       </div>
-      <dl>
-        <dt>Problem</dt>
-        <dd>The school was handling fee payments manually. That meant frequent recording errors, tedious reconciliation work for staff, occasional dishonest handling of payments, and recurring disputes with parents over what had and hadn't been paid.</dd>
-        <dt>Approach</dt>
-        <dd>Built a web application in JavaScript with Firebase Authentication so only verified staff could access the system, and role based access control so an accountant, a manager, and a director each see only what their role needs and can't quietly act outside it. Added input validation and activity logging so every entry is checked on the way in and every action is traceable afterward. A Flutter mobile version is in progress alongside it.</dd>
-        <dt>Tools</dt>
-        <dd>JavaScript, Flutter (mobile, in progress), Firebase Auth, Firebase database rules, Git</dd>
-        <dt>Outcome</dt>
-        <dd>A working web application that replaces manual fee recording with authenticated, role restricted, and logged payment handling, closing the gap where errors and disputes used to happen. Core functionality is complete and being refined ahead of wider deployment, with the mobile version still underway.</dd>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section id="writeups">
-  <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>From Medium</span>
-    <h2>Technical write-ups<span class="swash"></span></h2>
-    <ul class="wu-list">
-      <li class="wu-card">
-        <span>
-          <span class="wu-title">SOC L1 Alert Triage and Reporting</span>
-          <span class="wu-desc">Triaging a live dashboard of alerts, writing an investigation report, and my first escalation to L2, including a process chain I misread the first time.</span>
-        </span>
-        <a class="wu-link" href="https://medium.com/@nailantei" target="_blank" rel="noopener">Read →</a>
-      </li>
-      <li class="wu-card">
-        <span>
-          <span class="wu-title">SOC Role in Blue Team</span>
-          <span class="wu-desc">How a SOC fits inside the wider Blue Team, and an exercise assigning the right specialist to seven simultaneous incidents.</span>
-        </span>
-        <a class="wu-link" href="https://medium.com/@nailantei" target="_blank" rel="noopener">Read →</a>
-      </li>
-      <li class="wu-card">
-        <span>
-          <span class="wu-title">Junior Security Analyst Intro</span>
-          <span class="wu-desc">What a SOC does, where an L1 analyst fits, and a first hands-on alert triage simulation.</span>
-        </span>
-        <a class="wu-link" href="https://medium.com/@nailantei" target="_blank" rel="noopener">Read →</a>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section id="certs">
-  <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>Credentials</span>
-    <h2>Certifications &amp; education<span class="swash"></span></h2>
-
-    <div class="cert">
-      <div>
-        <div class="name">Cisco Ethical Hacker</div>
-        <div class="meta">Issued via Cisco Networking Academy, through Cyber Shujaa · Jun–Aug 2025 · <a href="https://www.credly.com/badges/11aab301-3853-45b7-a511-da8bab006dfc/public_url" target="_blank" rel="noopener">verify on Credly</a></div>
+      <div class="wu">
+        <span class="wu-title"><a href="https://medium.com/@nailantei" target="_blank" rel="noopener">SOC Role in Blue Team</a></span>
+        <span class="wu-desc">How a SOC fits inside the wider Blue Team, and an exercise assigning the right specialist to seven simultaneous incidents.</span>
       </div>
-      <span class="tag verified">Verified</span>
-    </div>
-
-    <div class="cert">
-      <div>
-        <div class="name">TryHackMe — SOC Level 1 path</div>
-        <div class="meta">Alert triage, phishing analysis, SIEM fundamentals, threat intelligence</div>
-      </div>
-      <span class="tag progress">In progress</span>
-    </div>
-
-    <div class="cert">
-      <div>
-        <div class="name">CyberBridge Cybersecurity Programme</div>
-        <div class="meta">Ariel Technology &amp; the Estonian Centre for International Development (ESTDEV)</div>
-      </div>
-      <span class="tag progress">In progress</span>
-    </div>
-
-    <div class="cert">
-      <div>
-        <div class="name">BSc. Applied Computer Technology — USIU-Africa</div>
-        <div class="meta">Concentration: Forensic Information Systems and Cybercrime · 2021–2025</div>
+      <div class="wu">
+        <span class="wu-title"><a href="https://medium.com/@nailantei" target="_blank" rel="noopener">Junior Security Analyst Intro</a></span>
+        <span class="wu-desc">What a SOC does, where an L1 analyst fits, and a first hands-on alert triage simulation.</span>
       </div>
     </div>
-  </div>
-</section>
 
-<section id="cv">
-  <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>Full details</span>
-    <h2>Grab my CV<span class="swash"></span></h2>
-    <p>Everything above in one document: experience, soft skills with examples, projects, and referees.</p>
-    <div class="cta-row">
-      <a class="btn primary" href="./Joy_Nailantei_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+    <div class="entry" id="certs">
+      <p class="kicker">Credentials</p>
+      <h2>Certifications &amp; education</h2>
+
+      <div class="cert">
+        <div class="cert-name">Cisco Ethical Hacker <span class="status verified">Verified</span></div>
+        <div class="cert-meta">Issued via Cisco Networking Academy, through Cyber Shujaa · Jun–Aug 2025 · <a href="https://www.credly.com/badges/11aab301-3853-45b7-a511-da8bab006dfc/public_url" target="_blank" rel="noopener">verify on Credly</a></div>
+      </div>
+      <div class="cert">
+        <div class="cert-name">TryHackMe — SOC Level 1 path <span class="status progress">In progress</span></div>
+        <div class="cert-meta">Alert triage, phishing analysis, SIEM fundamentals, threat intelligence</div>
+      </div>
+      <div class="cert">
+        <div class="cert-name">CyberBridge Cybersecurity Programme <span class="status progress">In progress</span></div>
+        <div class="cert-meta">Ariel Technology &amp; the Estonian Centre for International Development (ESTDEV)</div>
+      </div>
+      <div class="cert">
+        <div class="cert-name">BSc. Applied Computer Technology — USIU-Africa</div>
+        <div class="cert-meta">Concentration: Forensic Information Systems and Cybercrime · 2021–2025</div>
+      </div>
     </div>
-  </div>
-</section>
 
-<section id="contact">
-  <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>Let's talk</span>
-    <h2>Get in touch<span class="swash"></span></h2>
-    <div class="contact-grid">
-      <div><span class="k">Email</span><a href="mailto:nailasiole@gmail.com">nailasiole@gmail.com</a></div>
-      <div><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/joyns" target="_blank" rel="noopener">linkedin.com/in/joyns</a></div>
-      <div><span class="k">GitHub</span><a href="https://github.com/Nailanteii" target="_blank" rel="noopener">github.com/Nailanteii</a></div>
-      <div><span class="k">Medium</span><a href="https://medium.com/@nailantei" target="_blank" rel="noopener">medium.com/@nailantei</a></div>
-      <div><span class="k">TryHackMe</span><span>
-        <a href="https://tryhackme.com/p/Nailantei" target="_blank" rel="noopener">/p/Nailantei</a>
-        <span style="color:var(--plum-soft); font-size:12.5px;">(SOC Level 1)</span>
-        &nbsp;·&nbsp;
-        <a href="https://tryhackme.com/p/Nailanteii" target="_blank" rel="noopener">/p/Nailanteii</a>
-        <span style="color:var(--plum-soft); font-size:12.5px;">(CyberBridge)</span>
-      </span></div>
+    <div class="entry" id="cv">
+      <p class="kicker">Full details</p>
+      <h2>Grab my CV</h2>
+      <p>Everything above in one document: experience, soft skills with examples, projects, and referees.</p>
+      <a class="cv-btn" href="./Joy_Nailantei_CV.pdf" target="_blank" rel="noopener">Download CV (PDF) →</a>
     </div>
-  </div>
-</section>
 
-<footer>
-  <div class="wrap">Joy Nailantei · Nairobi, Kenya</div>
-</footer>
+  </main>
+
+</div>
 
 </body>
 </html>
